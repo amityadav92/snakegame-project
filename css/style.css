@@ -1,63 +1,170 @@
 @import url('https://fonts.googleapis.com/css2?family=New+Tegomin&display=swap');
-*{
+
+* {
     padding: 0;
     margin: 0;
+    box-sizing: border-box;
 }
 
-.body{
-    background:url(../bg-img.png); 
+body {
     min-height: 100vh;
-    background-size: 100vw 100vh;
+    font-family: 'New Tegomin', serif;
+    overflow-x: hidden;
+}
+
+.body {
+    background: url(../bg-img.png);
+    min-height: 100vh;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
     background-repeat: no-repeat;
+
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+
+    position: relative;
+    padding: 85px 12px 20px;
 }
 
-#scoreBox{
+#scoreBox {
     position: absolute;
-    top: 9px;
-    right: 200px;
-    font-size: 39px;
+    top: 15px;
+    left: 8%;
+    font-size: clamp(20px, 4vw, 35px);
     font-weight: bold;
-    font-family: 'New Tegomin', serif;
+    color: white;
+    text-shadow: 2px 2px 5px black;
 }
 
-#hiscoreBox{
+#hiscoreBox {
     position: absolute;
-    top: 59px;
-    right: 140px;
-    font-size: 39px;
+    top: 15px;
+    right: 8%;
+    font-size: clamp(20px, 4vw, 35px);
     font-weight: bold;
-    font-family: 'New Tegomin', serif;
+    color: white;
+    text-shadow: 2px 2px 5px black;
 }
 
-#board{
+#board {
     background: linear-gradient(rgb(182, 144, 236), rgb(167, 149, 234));
-    width: 90vmin;
-    height: 92vmin;
-    border: 2px solid black;
+    width: min(90vw, 90vmin, 600px);
+    aspect-ratio: 1 / 1;
+
+    border: 3px solid black;
     border-radius: 15px;
+
     display: grid;
     grid-template-rows: repeat(18, 1fr);
     grid-template-columns: repeat(18, 1fr);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
-.head{
+.head {
     background: linear-gradient(rgb(240, 124, 124), rgb(228, 228, 129));
-    border: 2px solid rgb(34, 4, 34); 
+    border: 2px solid rgb(34, 4, 34);
     transform: scale(1.02);
-    border-radius: 12px;
+    border-radius: 8px;
 }
 
-.snake{
+.snake {
     background-color: purple;
     border: .25vmin solid white;
-    border-radius: 12px;
+    border-radius: 8px;
 }
 
-.food{
+.food {
     background: linear-gradient(red, purple);
     border: .25vmin solid black;
     border-radius: 8px;
+}
+
+/* Mobile Controls */
+
+.controls {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+
+    touch-action: none;
+}
+
+.horizontal-controls {
+    display: flex;
+    gap: 18px;
+}
+
+.controls button {
+    width: 55px;
+    height: 50px;
+    border: none;
+    border-radius: 12px;
+    background: #222;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    touch-action: none;
+}
+
+.controls button:active {
+    background: #f4511e;
+    transform: scale(0.95);
+}
+
+/* Tablet and Mobile */
+
+@media (max-width: 768px) {
+
+    .body {
+        justify-content: flex-start;
+        padding-top: 75px;
+    }
+
+    .controls {
+        display: flex;
+    }
+
+    #board {
+        width: min(88vw, 500px);
+    }
+
+    #scoreBox,
+    #hiscoreBox {
+        font-size: 22px;
+    }
+}
+
+/* Small Mobile */
+
+@media (max-width: 380px) {
+
+    .body {
+        padding-top: 65px;
+    }
+
+    #board {
+        width: 90vw;
+    }
+
+    .controls button {
+        width: 48px;
+        height: 45px;
+        font-size: 20px;
+    }
+
+    .horizontal-controls {
+        gap: 12px;
+    }
+
+    #scoreBox,
+    #hiscoreBox {
+        font-size: 18px;
+    }
 }
